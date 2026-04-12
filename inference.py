@@ -210,7 +210,7 @@ def run_task(task_id: str):
     step_num = 0
     final_score = 0.01  # Default score strictly > 0
 
-    print(f"[START] task={task_id} env={BENCHMARK_NAME} model={MODEL_NAME}")
+    print(f"[START] task={task_id} env={BENCHMARK_NAME} model={MODEL_NAME}", flush=True)
 
     try:
         # Reset environment
@@ -251,7 +251,8 @@ def run_task(task_id: str):
             print(
                 f"[STEP] step={step_num} action={action_str} "
                 f"reward={reward:.2f} done={'true' if done else 'false'} "
-                f"error={error_str}"
+                f"error={error_str}",
+                flush=True,
             )
 
             if done:
@@ -274,7 +275,8 @@ def run_task(task_id: str):
             success = final_score > 0.5
             print(
                 f"[STEP] step={step_num} action=submit() "
-                f"reward={reward:.2f} done=true error=null"
+                f"reward={reward:.2f} done=true error=null",
+                flush=True,
             )
 
     except Exception as e:
@@ -282,7 +284,8 @@ def run_task(task_id: str):
         rewards.append(0.01)
         print(
             f"[STEP] step={step_num} action=error() "
-            f"reward=0.01 done=true error={error_msg}"
+            f"reward=0.01 done=true error={error_msg}",
+            flush=True,
         )
         success = False
 
@@ -292,7 +295,8 @@ def run_task(task_id: str):
     rewards_str = ",".join(f"{r:.2f}" for r in rewards)
     print(
         f"[END] success={'true' if success else 'false'} "
-        f"steps={len(rewards)} score={final_score:.2f} rewards={rewards_str}"
+        f"steps={len(rewards)} score={final_score:.2f} rewards={rewards_str}",
+        flush=True,
     )
 
 
