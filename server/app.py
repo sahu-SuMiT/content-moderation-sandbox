@@ -1,9 +1,9 @@
 """
 FastAPI application for the Content Moderation Sandbox environment.
 
-Uses OpenEnv's create_app with the standard factory pattern to ensure
-full spec compliance with the validators. The environment class is
-passed as the factory callable.
+Uses OpenEnv's create_app with a singleton factory pattern:
+- create_app() provides full spec compliance (all standard endpoints)
+- The singleton factory ensures state persists between reset/step HTTP calls
 
 Usage:
     uvicorn server.app:app --host 0.0.0.0 --port 7860
@@ -27,10 +27,26 @@ except ImportError:
 
 from .content_moderation_environment import ContentModerationEnvironment
 
-# Use OpenEnv's standard create_app with factory pattern
-# This ensures full spec compliance (proper /reset, /step, /state, /health, /schema endpoints)
+# ── Singleton Factory ──
+# OpenEnv's HTTP handler calls env_factory() on EVERY request.
+# We need state to persist between reset() and step() calls,
+# so we always return the SAME environment instance.
+_singleton_env = None
+
+
+def _get_singleton_env():
+    """Return the singleton ContentModerationEnvironment instance."""
+    global _singleton_env
+    if _singleton_env is None:
+        _singleton_env = ContentModerationEnvironment()
+    return _singleton_env
+
+
+# Use OpenEnv's standard create_app with our singleton factory
+# This gives us full spec compliance (all standard endpoints)
+# while maintaining state persistence across HTTP calls
 app = create_app(
-    env=ContentModerationEnvironment,  # Factory: class is callable
+    env=_get_singleton_env,  # Singleton factory
     action_cls=ModerationAction,
     observation_cls=ModerationObservation,
     env_name="content_moderation_sandbox",

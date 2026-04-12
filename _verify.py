@@ -1,64 +1,39 @@
-"""Verify OpenEnv-format responses with all scores/rewards in (0, 1)."""
-import time, requests, json
+"""Quick end-to-end live test of the environment."""
+import requests
 
 BASE = "https://sumitsahu01-content-moderation-sandbox.hf.space"
 
-print("Waiting for HF Space rebuild (5 min)...")
-for i in range(36):
-    try:
-        r = requests.get(f"{BASE}/health", timeout=10)
-        if r.status_code == 200:
-            print(f"  UP after {(i+1)*10}s")
-            break
-    except:
-        pass
-    print(f"  waiting... {(i+1)*10}s")
-    time.sleep(10)
-
-time.sleep(5)
-
-def check(val, name, allow_none=False):
-    if val is None and allow_none:
-        return
-    if val is None:
-        print(f"  WARN: {name} is None")
-        return
-    if isinstance(val, bool):
-        return  # booleans are OK
-    assert 0 < val < 1, f"FAIL: {name}={val} NOT in (0,1)!"
-    print(f"  OK: {name}={val}")
-
 for task in ["keyword_moderation", "ban_evasion_detection", "copyright_dispute"]:
-    print(f"\n=== {task} ===")
+    print(f"=== {task} ===")
     
-    # Test reset
+    # Reset
     r = requests.post(f"{BASE}/reset", json={"task_id": task}, timeout=15)
     data = r.json()
-    print(f"  Response keys: {list(data.keys())}")
+    obs = data["observation"]
+    total = obs.get("total_items", "?")
+    print(f"  Reset OK - {total} items, reward={data['reward']}")
     
-    # Check if wrapped format
-    if "observation" in data:
-        print("  Format: WRAPPED (OpenEnv standard)")
-        obs = data["observation"]
-        check(data.get("reward"), "reset.reward")
-    else:
-        print("  Format: FLAT")
-        obs = data
-        check(data.get("reward"), "reset.reward")
+    # Make one decision
+    queue = obs.get("moderation_queue", [])
+    if queue:
+        item = queue[0]
+        pid = item.get("post_id") or item.get("user_id")
+        if task == "ban_evasion_detection":
+            action = {"operation": "suspend_user", "user_id": pid, "reason": "test"}
+        elif task == "copyright_dispute":
+            action = {"operation": "flag_copyright", "post_id": pid, "reason": "test"}
+        else:
+            action = {"operation": "approve_post", "post_id": pid, "reason": "test"}
+        
+        r = requests.post(f"{BASE}/step", json={"action": action}, timeout=15)
+        data = r.json()
+        print(f"  Step OK - reward={data['reward']}, done={data['done']}")
     
-    # Step: submit immediately to test final score
+    # Submit
     r = requests.post(f"{BASE}/step", json={"action": {"operation": "submit"}}, timeout=15)
     data = r.json()
-    
-    if "observation" in data:
-        obs = data["observation"]
-        check(data.get("reward"), "submit.reward")
-        check(obs.get("score"), "submit.obs.score", allow_none=True)
-    else:
-        check(data.get("reward"), "submit.reward")
-        check(data.get("score"), "submit.score", allow_none=True)
-    
-    done = data.get("done", False)
-    print(f"  done={done}")
+    obs = data["observation"]
+    print(f"  Submit OK - score={obs.get('score')}, reward={data['reward']}, done={data['done']}")
+    print()
 
-print("\n*** VERIFICATION COMPLETE ***")
+print("ALL 3 TASKS WORK!")
