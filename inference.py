@@ -263,4 +263,3 @@ def run_task(task_id: str):
 if __name__ == "__main__":
     for task in TASKS:
         run_task(task)
-        print()  # Blank line between tasks
