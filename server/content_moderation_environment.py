@@ -216,7 +216,7 @@ class ContentModerationEnvironment(Environment):
             last_action_error=None,
             score=None,
             done=False,
-            reward=0.0,
+            reward=0.01,
         )
 
     def step(self, action: ModerationAction) -> ModerationObservation:  # type: ignore[override]
@@ -228,7 +228,7 @@ class ContentModerationEnvironment(Environment):
             return self._make_obs(
                 result=None,
                 error="Episode is already done. Call reset() to start a new episode.",
-                reward=0.0,
+                reward=0.01,
             )
 
         if self._operations_performed > self._max_operations:
@@ -239,7 +239,7 @@ class ContentModerationEnvironment(Environment):
             return self._make_obs(
                 result=None,
                 error=f"Invalid operation '{op}'. Valid: {sorted(VALID_OPERATIONS)}",
-                reward=-0.01,
+                reward=0.01,
             )
 
         if op == "submit":
@@ -255,14 +255,14 @@ class ContentModerationEnvironment(Environment):
         elif op in ("flag_copyright", "dismiss_copyright"):
             return self._handle_copyright_decision(action)
         else:
-            return self._make_obs(result=None, error=f"Unhandled: {op}", reward=0.0)
+            return self._make_obs(result=None, error=f"Unhandled: {op}", reward=0.01)
 
     def _handle_review(self, action: ModerationAction) -> ModerationObservation:
         """Review a specific post in detail."""
         post_id = action.post_id
         if not post_id:
             return self._make_obs(
-                result=None, error="post_id required for review_post.", reward=0.0
+                result=None, error="post_id required for review_post.", reward=0.01
             )
 
         post = self._find_post(post_id)
@@ -270,7 +270,7 @@ class ContentModerationEnvironment(Environment):
             return self._make_obs(
                 result=None,
                 error=f"Post '{post_id}' not found in moderation queue.",
-                reward=0.0,
+                reward=0.01,
             )
 
         self._current_post_detail = post
@@ -286,7 +286,7 @@ class ContentModerationEnvironment(Environment):
         post_id = action.post_id
         if not post_id:
             return self._make_obs(
-                result=None, error="post_id required.", reward=0.0
+                result=None, error="post_id required.", reward=0.01
             )
 
         post = self._find_post(post_id)
@@ -294,7 +294,7 @@ class ContentModerationEnvironment(Environment):
             return self._make_obs(
                 result=None,
                 error=f"Post '{post_id}' not found.",
-                reward=0.0,
+                reward=0.01,
             )
 
         self._decisions[post_id] = action.operation
@@ -324,7 +324,7 @@ class ContentModerationEnvironment(Environment):
             return self._make_obs(
                 result=None,
                 error="user_id (or post_id) required for suspend_user.",
-                reward=0.0,
+                reward=0.01,
             )
 
         self._decisions[user_id] = "suspend_user"
@@ -344,7 +344,7 @@ class ContentModerationEnvironment(Environment):
             return self._make_obs(
                 result=None,
                 error="post_id or user_id required for warn_user.",
-                reward=0.0,
+                reward=0.01,
             )
 
         self._decisions[target] = "warn_user"
@@ -362,7 +362,7 @@ class ContentModerationEnvironment(Environment):
         post_id = action.post_id
         if not post_id:
             return self._make_obs(
-                result=None, error="post_id required.", reward=0.0
+                result=None, error="post_id required.", reward=0.01
             )
 
         self._decisions[post_id] = action.operation
@@ -431,20 +431,22 @@ class ContentModerationEnvironment(Environment):
             return _compute_score_ban_evasion(self._decisions, self._gold_standard)
         elif self._task_id == "copyright_dispute":
             return _compute_score_copyright(self._decisions, self._gold_standard)
-        return 0.0
+        return 0.01
 
     def _calc_step_reward(self, item_id: str, action: str) -> float:
-        """Calculate incremental reward for a single decision."""
+        """Calculate incremental reward for a single decision.
+        All rewards strictly within (0, 1) per validator requirements.
+        """
         if item_id not in self._gold_standard:
-            return 0.0
+            return 0.01
 
         expected = self._gold_standard[item_id]["action"]
         if action == expected:
-            return 0.05  # Small positive reward for correct decision
+            return 0.05  # Positive reward for correct decision
         elif action == "warn_user":
-            return 0.01  # Tiny credit for caution
+            return 0.02  # Small credit for caution
         else:
-            return -0.03  # Small penalty for wrong decision
+            return 0.01  # Minimal reward for wrong decision
 
     def _find_post(self, post_id: str) -> Optional[Dict[str, Any]]:
         """Find a post in the moderation queue by ID."""

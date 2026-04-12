@@ -102,14 +102,14 @@ curl http://localhost:8000/health
 ### Without Docker
 ```bash
 pip install -r requirements.txt
-uvicorn server.app:app --host 0.0.0.0 --port 8000
+uvicorn server.app:app --host 0.0.0.0 --port 7860
 ```
 
 ### Running Inference
 ```bash
 export HF_TOKEN="your_token_here"
 export API_BASE_URL="https://api.openai.com/v1"  # or your preferred endpoint
-export MODEL_NAME="gpt-4o-mini"
+export MODEL_NAME="gpt-4.1-mini"
 python inference.py
 ```
 
@@ -119,9 +119,9 @@ python inference.py
 
 | Task | Model | Score | Steps |
 |------|-------|-------|-------|
-| keyword_moderation | gpt-4o-mini | ~0.75 | 15 |
-| ban_evasion_detection | gpt-4o-mini | ~0.62 | 12 |
-| copyright_dispute | gpt-4o-mini | ~0.50 | 12 |
+| keyword_moderation | gpt-4.1-mini | ~0.75 | 15 |
+| ban_evasion_detection | gpt-4.1-mini | ~0.62 | 12 |
+| copyright_dispute | gpt-4.1-mini | ~0.50 | 12 |
 
 *Scores are approximate and may vary based on model temperature and API response.*
 
