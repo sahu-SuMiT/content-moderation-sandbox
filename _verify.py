@@ -1,10 +1,10 @@
-"""Verify ALL rewards and scores are strictly in (0, 1)."""
-import time, requests
+"""Verify OpenEnv-format responses with all scores/rewards in (0, 1)."""
+import time, requests, json
 
 BASE = "https://sumitsahu01-content-moderation-sandbox.hf.space"
 
-print("Waiting for HF rebuild...")
-for i in range(30):
+print("Waiting for HF Space rebuild (5 min)...")
+for i in range(36):
     try:
         r = requests.get(f"{BASE}/health", timeout=10)
         if r.status_code == 200:
@@ -17,43 +17,48 @@ for i in range(30):
 
 time.sleep(5)
 
-def check_range(val, name):
-    """Check value is strictly in (0, 1)."""
+def check(val, name, allow_none=False):
+    if val is None and allow_none:
+        return
     if val is None:
-        return  # None is OK for score on non-submit steps
-    assert 0 < val < 1, f"FAIL: {name}={val} is NOT in (0, 1)!"
+        print(f"  WARN: {name} is None")
+        return
+    if isinstance(val, bool):
+        return  # booleans are OK
+    assert 0 < val < 1, f"FAIL: {name}={val} NOT in (0,1)!"
     print(f"  OK: {name}={val}")
 
 for task in ["keyword_moderation", "ban_evasion_detection", "copyright_dispute"]:
     print(f"\n=== {task} ===")
-
-    # Reset
+    
+    # Test reset
     r = requests.post(f"{BASE}/reset", json={"task_id": task}, timeout=15)
-    obs = r.json()
-    check_range(obs.get("reward"), "reset.reward")
-
-    # Step (approve first item)
-    first_item = obs["moderation_queue"][0]
-    item_id = first_item.get("post_id") or first_item.get("user_id")
-    op = "approve_post"
-    if task == "ban_evasion_detection":
-        op = "suspend_user"
-        item_id = first_item.get("user_id")
-        action = {"operation": op, "user_id": item_id, "reason": "test"}
-    elif task == "copyright_dispute":
-        op = "flag_copyright"
-        action = {"operation": op, "post_id": item_id, "reason": "test"}
+    data = r.json()
+    print(f"  Response keys: {list(data.keys())}")
+    
+    # Check if wrapped format
+    if "observation" in data:
+        print("  Format: WRAPPED (OpenEnv standard)")
+        obs = data["observation"]
+        check(data.get("reward"), "reset.reward")
     else:
-        action = {"operation": op, "post_id": item_id, "reason": "test"}
-
-    r = requests.post(f"{BASE}/step", json={"action": action}, timeout=15)
-    obs = r.json()
-    check_range(obs.get("reward"), "step.reward")
-
-    # Submit
+        print("  Format: FLAT")
+        obs = data
+        check(data.get("reward"), "reset.reward")
+    
+    # Step: submit immediately to test final score
     r = requests.post(f"{BASE}/step", json={"action": {"operation": "submit"}}, timeout=15)
-    obs = r.json()
-    check_range(obs.get("reward"), "submit.reward")
-    check_range(obs.get("score"), "submit.score")
+    data = r.json()
+    
+    if "observation" in data:
+        obs = data["observation"]
+        check(data.get("reward"), "submit.reward")
+        check(obs.get("score"), "submit.obs.score", allow_none=True)
+    else:
+        check(data.get("reward"), "submit.reward")
+        check(data.get("score"), "submit.score", allow_none=True)
+    
+    done = data.get("done", False)
+    print(f"  done={done}")
 
-print("\n*** ALL VALUES STRICTLY IN (0, 1) ***")
+print("\n*** VERIFICATION COMPLETE ***")

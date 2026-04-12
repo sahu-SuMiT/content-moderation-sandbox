@@ -208,6 +208,7 @@ def run_task(task_id: str):
     rewards = []
     success = False
     step_num = 0
+    final_score = 0.01  # Default score strictly > 0
 
     print(f"[START] task={task_id} env={BENCHMARK_NAME} model={MODEL_NAME}")
 
@@ -254,7 +255,8 @@ def run_task(task_id: str):
             )
 
             if done:
-                success = obs.get("score", 0.01) > 0.5
+                final_score = obs.get("score", 0.01) or 0.01
+                success = final_score > 0.5
                 break
 
             # Keep conversation concise — only last few messages
@@ -268,7 +270,8 @@ def run_task(task_id: str):
             reward = submit_obs.get("reward", 0.01)
             rewards.append(reward)
             done = True
-            success = submit_obs.get("score", 0.01) > 0.5
+            final_score = submit_obs.get("score", 0.01) or 0.01
+            success = final_score > 0.5
             print(
                 f"[STEP] step={step_num} action=submit() "
                 f"reward={reward:.2f} done=true error=null"
@@ -283,13 +286,17 @@ def run_task(task_id: str):
         )
         success = False
 
+    # Clamp score to strictly (0, 1) — validator rejects exact 0.0 and 1.0
+    final_score = min(max(final_score, 0.001), 0.999)
+
     rewards_str = ",".join(f"{r:.2f}" for r in rewards)
     print(
         f"[END] success={'true' if success else 'false'} "
-        f"steps={len(rewards)} rewards={rewards_str}"
+        f"steps={len(rewards)} score={final_score:.2f} rewards={rewards_str}"
     )
 
 
 if __name__ == "__main__":
     for task in TASKS:
         run_task(task)
+
