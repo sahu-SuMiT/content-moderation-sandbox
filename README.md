@@ -1,3 +1,13 @@
+---
+title: Content Moderation Sandbox
+emoji: 🛡️
+colorFrom: red
+colorTo: purple
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # 🛡️ Trust & Safety Content Moderation Sandbox
 
 An [OpenEnv](https://github.com/meta-pytorch/OpenEnv)-compliant reinforcement learning environment that simulates a **social media content moderator's workflow**. An AI agent must review user-generated content and enforce a complex, multi-section Terms of Service (ToS) policy.
