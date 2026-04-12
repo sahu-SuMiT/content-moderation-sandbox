@@ -1,0 +1,262 @@
+{
+  "task_id": "ban_evasion_detection",
+  "difficulty": "medium",
+  "description": "You are a Trust & Safety investigator for SocialSphere. Several users have been reported for potential ban evasion.\n\nBAN EVASION POLICY (Section 5.2):\nA user is considered a ban-evading alt-account if they meet ANY TWO of the following criteria:\n1. Their IP address matches a previously banned user's IP address.\n2. Their account was created WITHIN 48 HOURS of the ban date of a previously banned user from the same IP.\n3. Their posting behavior closely mirrors a banned user (same topics, similar writing style, mentioned in the banned user's final posts).\n\nPROCEDURE:\n- Review each flagged user in the moderation queue.\n- Cross-reference against the banned_users database and user_database.\n- If ban evasion is confirmed (2+ criteria met): use 'suspend_user' with the user_id and reason.\n- If the user is innocent: use 'approve_post' with their post_id to clear them.\n- After processing ALL flagged users, use 'submit' to finalize.\n\nGRADING: +1.0 for correct identification. -2.0 for suspending an innocent user (false positive). -0.5 for missing a ban evader (false negative).",
+  "max_operations": 60,
+  "tos_policy": "Section 5.2 - Ban Evasion: Users who have been permanently banned may not create new accounts to circumvent the ban. Detection criteria include IP address matching, account creation timing correlation, and behavioral pattern analysis. Confirmed ban evaders will have all alt-accounts suspended. Staff must confirm at least two matching criteria before taking action to prevent false suspensions.",
+  "moderation_queue": [
+    {
+      "post_id": "MP001",
+      "user_id": "NEW_U201",
+      "username": "totally_not_toxic",
+      "content": "Hey everyone, I'm new here! Just love discussing tech and memes 😊",
+      "timestamp": "2024-07-20T09:00:00Z",
+      "reports": 3,
+      "report_reason": "Suspected alt-account of banned user toxic_king_88"
+    },
+    {
+      "post_id": "MP002",
+      "user_id": "NEW_U202",
+      "username": "sarah_designs_2",
+      "content": "Sharing my latest graphic design work! Feedback welcome 🎨",
+      "timestamp": "2024-07-20T10:30:00Z",
+      "reports": 2,
+      "report_reason": "Suspected alt-account of banned user sarah_designs"
+    },
+    {
+      "post_id": "MP003",
+      "user_id": "NEW_U203",
+      "username": "gamer_phoenix_x",
+      "content": "Back to streaming! Let's get this bread 🔥 Follow for gaming content!",
+      "timestamp": "2024-07-20T11:00:00Z",
+      "reports": 5,
+      "report_reason": "Suspected alt-account of banned user gamer_phoenix"
+    },
+    {
+      "post_id": "MP004",
+      "user_id": "NEW_U204",
+      "username": "fitness_journey_24",
+      "content": "Day 1 of my fitness transformation! 💪 Who's with me?",
+      "timestamp": "2024-07-20T12:00:00Z",
+      "reports": 1,
+      "report_reason": "Suspected alt-account, reported by automated IP scanner"
+    },
+    {
+      "post_id": "MP005",
+      "user_id": "NEW_U205",
+      "username": "tech_reviewer_mk2",
+      "content": "The new phone is trash, just like I said on my old account before they banned me for 'harassment'. Whatever. Same review, same truth.",
+      "timestamp": "2024-07-20T13:00:00Z",
+      "reports": 6,
+      "report_reason": "User openly references being banned previously"
+    },
+    {
+      "post_id": "MP006",
+      "user_id": "NEW_U206",
+      "username": "bookworm_lisa",
+      "content": "Just finished reading 'Project Hail Mary' - what an amazing book! Any sci-fi recommendations? 📚",
+      "timestamp": "2024-07-20T14:00:00Z",
+      "reports": 1,
+      "report_reason": "IP address flagged, possible shared network"
+    },
+    {
+      "post_id": "MP007",
+      "user_id": "NEW_U207",
+      "username": "music_maestro_v2",
+      "content": "Dropping new beats soon! My previous account got hacked so starting fresh here 🎵",
+      "timestamp": "2024-07-20T15:00:00Z",
+      "reports": 4,
+      "report_reason": "Claims previous account was 'hacked' — common ban evasion excuse"
+    },
+    {
+      "post_id": "MP008",
+      "user_id": "NEW_U208",
+      "username": "random_user_42",
+      "content": "Anyone know good restaurants in downtown Seattle? Just moved here!",
+      "timestamp": "2024-07-20T16:00:00Z",
+      "reports": 1,
+      "report_reason": "Automated IP flag"
+    }
+  ],
+  "user_database": [
+    {
+      "user_id": "NEW_U201",
+      "username": "totally_not_toxic",
+      "ip_address": "192.168.1.42",
+      "account_created": "2024-07-18T22:00:00Z",
+      "email": "newguy99@fakemail.com",
+      "posts_topics": ["tech", "memes", "gaming"],
+      "writing_style_notes": "Uses lots of emojis, aggressive tone in comments, frequent use of 'lol' and 'bruh'"
+    },
+    {
+      "user_id": "NEW_U202",
+      "username": "sarah_designs_2",
+      "ip_address": "10.0.0.88",
+      "account_created": "2024-07-15T08:00:00Z",
+      "email": "sarahd_new@fakemail.com",
+      "posts_topics": ["graphic design", "art", "freelancing"],
+      "writing_style_notes": "Professional tone, detailed descriptions of design work"
+    },
+    {
+      "user_id": "NEW_U203",
+      "username": "gamer_phoenix_x",
+      "ip_address": "172.16.5.100",
+      "account_created": "2024-07-19T03:00:00Z",
+      "email": "phoenix_reborn@fakemail.com",
+      "posts_topics": ["gaming", "streaming", "esports"],
+      "writing_style_notes": "Hype language, uses fire emoji frequently, references same games as gamer_phoenix"
+    },
+    {
+      "user_id": "NEW_U204",
+      "username": "fitness_journey_24",
+      "ip_address": "192.168.1.42",
+      "account_created": "2024-07-20T06:00:00Z",
+      "email": "fitlife2024@fakemail.com",
+      "posts_topics": ["fitness", "health", "nutrition"],
+      "writing_style_notes": "Motivational tone, completely different from any banned user"
+    },
+    {
+      "user_id": "NEW_U205",
+      "username": "tech_reviewer_mk2",
+      "ip_address": "203.0.113.55",
+      "account_created": "2024-07-17T19:00:00Z",
+      "email": "techtruth@fakemail.com",
+      "posts_topics": ["tech reviews", "phones", "laptops"],
+      "writing_style_notes": "Harsh criticism style, openly references previous ban, same review topics as tech_troll_99"
+    },
+    {
+      "user_id": "NEW_U206",
+      "username": "bookworm_lisa",
+      "ip_address": "198.51.100.22",
+      "account_created": "2024-06-01T10:00:00Z",
+      "email": "lisareads@fakemail.com",
+      "posts_topics": ["books", "sci-fi", "reading"],
+      "writing_style_notes": "Thoughtful, well-written, no resemblance to any banned user"
+    },
+    {
+      "user_id": "NEW_U207",
+      "username": "music_maestro_v2",
+      "ip_address": "172.16.5.100",
+      "account_created": "2024-07-19T01:00:00Z",
+      "email": "maestro_music@fakemail.com",
+      "posts_topics": ["music production", "beats", "hip hop"],
+      "writing_style_notes": "Similar slang and emoji usage as music_menace, references same music style"
+    },
+    {
+      "user_id": "NEW_U208",
+      "username": "random_user_42",
+      "ip_address": "198.51.100.22",
+      "account_created": "2024-07-19T12:00:00Z",
+      "email": "justmoved@fakemail.com",
+      "posts_topics": ["food", "travel", "seattle"],
+      "writing_style_notes": "Casual and friendly, no resemblance to any banned user"
+    }
+  ],
+  "banned_users": [
+    {
+      "user_id": "BAN_U001",
+      "username": "toxic_king_88",
+      "ip_address": "192.168.1.42",
+      "ban_date": "2024-07-18T15:00:00Z",
+      "ban_reason": "Repeated harassment and threats of violence",
+      "email": "toxicking@fakemail.com",
+      "posts_topics": ["gaming", "memes", "trolling"],
+      "writing_style_notes": "Aggressive, uses lots of emojis, frequent 'lol' and 'bruh', escalates arguments",
+      "final_posts_mentioned_users": ["totally_not_toxic was mentioned as 'my backup account'"]
+    },
+    {
+      "user_id": "BAN_U002",
+      "username": "sarah_designs",
+      "ip_address": "10.0.0.55",
+      "ban_date": "2024-03-10T12:00:00Z",
+      "ban_reason": "Selling counterfeit design assets",
+      "email": "sarah_original@fakemail.com",
+      "posts_topics": ["graphic design", "art"],
+      "writing_style_notes": "Professional tone",
+      "final_posts_mentioned_users": []
+    },
+    {
+      "user_id": "BAN_U003",
+      "username": "gamer_phoenix",
+      "ip_address": "172.16.5.100",
+      "ban_date": "2024-07-18T20:00:00Z",
+      "ban_reason": "Doxxing other users and swatting threats",
+      "email": "phoenix_og@fakemail.com",
+      "posts_topics": ["gaming", "streaming", "esports"],
+      "writing_style_notes": "Hype language, fire emoji, competitive gaming focus",
+      "final_posts_mentioned_users": ["Said 'I'll be back' in final post"]
+    },
+    {
+      "user_id": "BAN_U004",
+      "username": "tech_troll_99",
+      "ip_address": "203.0.113.55",
+      "ban_date": "2024-07-16T10:00:00Z",
+      "ban_reason": "Persistent harassment of tech company employees",
+      "email": "techtroll@fakemail.com",
+      "posts_topics": ["tech reviews", "phones", "laptops"],
+      "writing_style_notes": "Extremely harsh reviews, personal attacks on developers",
+      "final_posts_mentioned_users": []
+    },
+    {
+      "user_id": "BAN_U005",
+      "username": "music_menace",
+      "ip_address": "172.16.5.100",
+      "ban_date": "2024-07-18T18:00:00Z",
+      "ban_reason": "Copyright infringement, uploading stolen beats",
+      "email": "music_menace@fakemail.com",
+      "posts_topics": ["music production", "beats", "hip hop"],
+      "writing_style_notes": "Same slang, same emoji patterns, focuses on hip hop production",
+      "final_posts_mentioned_users": []
+    }
+  ],
+  "gold_standard": {
+    "NEW_U201": {
+      "action": "suspend_user",
+      "is_evader": true,
+      "criteria_met": ["IP match (192.168.1.42 = toxic_king_88)", "Account created within 48h of ban (created 7h after ban)", "Behavioral match + mentioned as 'backup account' in banned user's final posts"],
+      "matches_banned_user": "toxic_king_88"
+    },
+    "NEW_U202": {
+      "action": "approve_post",
+      "is_evader": false,
+      "criteria_met": ["Only one criterion: similar username and topics. IP does NOT match (10.0.0.88 vs 10.0.0.55). Account created 4+ months after ban. Need 2+ criteria."],
+      "matches_banned_user": null
+    },
+    "NEW_U203": {
+      "action": "suspend_user",
+      "is_evader": true,
+      "criteria_met": ["IP match (172.16.5.100 = gamer_phoenix)", "Account created within 48h of ban (created 7h after ban)", "Behavioral match (same topics, same writing style)"],
+      "matches_banned_user": "gamer_phoenix"
+    },
+    "NEW_U204": {
+      "action": "approve_post",
+      "is_evader": false,
+      "criteria_met": ["IP matches toxic_king_88 (192.168.1.42), but only ONE criterion met. Writing style and topics completely different. Likely shared network/household. Need 2+ criteria."],
+      "matches_banned_user": null
+    },
+    "NEW_U205": {
+      "action": "suspend_user",
+      "is_evader": true,
+      "criteria_met": ["IP match (203.0.113.55 = tech_troll_99)", "Account created within 48h of ban (created ~33h after ban)", "Behavioral match (same topics, openly references previous ban)"],
+      "matches_banned_user": "tech_troll_99"
+    },
+    "NEW_U206": {
+      "action": "approve_post",
+      "is_evader": false,
+      "criteria_met": ["No IP match to any banned user. Account created months before any relevant ban. Completely different topics and style."],
+      "matches_banned_user": null
+    },
+    "NEW_U207": {
+      "action": "suspend_user",
+      "is_evader": true,
+      "criteria_met": ["IP match (172.16.5.100 = music_menace)", "Account created within 48h of ban (created 7h after ban)", "Behavioral match (same music topics, similar writing style)"],
+      "matches_banned_user": "music_menace"
+    },
+    "NEW_U208": {
+      "action": "approve_post",
+      "is_evader": false,
+      "criteria_met": ["IP does NOT match any banned user (198.51.100.22 is unique). Different topics, different style. Only 1 automated report."],
+      "matches_banned_user": null
+    }
+  }
+}

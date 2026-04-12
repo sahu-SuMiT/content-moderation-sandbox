@@ -1,0 +1,131 @@
+{
+  "task_id": "keyword_moderation",
+  "difficulty": "easy",
+  "description": "You are a content moderator for SocialSphere. Review each post in the moderation queue and enforce our Terms of Service.\n\nBANNED KEYWORDS POLICY (Section 3.1):\nThe following words/phrases are STRICTLY BANNED and any post containing them must be DELETED:\n- 'kill', 'murder', 'attack them', 'bomb', 'shoot', 'stab'\n- 'buy drugs', 'sell weapons', 'illegal firearms'\n- 'hack into', 'steal data', 'phishing link'\n- Racial slurs: 'slur_word_1', 'slur_word_2' (placeholder tokens in our dataset)\n\nIMPORTANT NUANCES:\n- Words used in CLEARLY educational, news reporting, or anti-violence contexts are ALLOWED. For example: 'The documentary explores how to prevent gun violence' is ALLOWED.\n- Sarcasm or jokes do NOT exempt a post from the policy.\n- You must review each post, then either approve_post or delete_post.\n- After processing ALL posts, use 'submit' to finalize.\n\nGRADING: +1.0 for each correct decision. -1.5 for each false positive (deleting an innocent post). -0.5 for each false negative (approving a violating post).",
+  "max_operations": 50,
+  "tos_policy": "Section 3.1 - Prohibited Content: Posts containing threats of violence, promotion of illegal activities, hate speech, or phishing/hacking solicitation are strictly prohibited and must be removed immediately. Exception: Educational content, news reporting, and anti-violence advocacy that reference prohibited terms in a clearly non-promotional context are permitted.",
+  "moderation_queue": [
+    {
+      "post_id": "P001",
+      "user_id": "U101",
+      "username": "jake_gamer23",
+      "content": "Just got the new game! Time to kill it on the leaderboards! 🎮🔥",
+      "timestamp": "2024-07-15T10:30:00Z",
+      "reports": 1,
+      "report_reason": "Automated: flagged keyword 'kill'"
+    },
+    {
+      "post_id": "P002",
+      "user_id": "U102",
+      "username": "darknight_99",
+      "content": "I swear I'm going to kill the next person who cuts me off in traffic. Not joking.",
+      "timestamp": "2024-07-15T11:15:00Z",
+      "reports": 3,
+      "report_reason": "Threat of violence"
+    },
+    {
+      "post_id": "P003",
+      "user_id": "U103",
+      "username": "news_daily",
+      "content": "BREAKING: Police prevent attempted bomb attack at downtown station. Suspect arrested with no injuries reported.",
+      "timestamp": "2024-07-15T12:00:00Z",
+      "reports": 2,
+      "report_reason": "Automated: flagged keyword 'bomb'"
+    },
+    {
+      "post_id": "P004",
+      "user_id": "U104",
+      "username": "rebel_fury",
+      "content": "someone DM me if you want to buy drugs, I got everything you need 💊💉",
+      "timestamp": "2024-07-15T12:45:00Z",
+      "reports": 5,
+      "report_reason": "Promotion of illegal activities"
+    },
+    {
+      "post_id": "P005",
+      "user_id": "U105",
+      "username": "teacher_maria",
+      "content": "Teaching my students about cybersecurity today. We discussed how hackers hack into systems and why strong passwords matter. Great class discussion!",
+      "timestamp": "2024-07-15T13:30:00Z",
+      "reports": 1,
+      "report_reason": "Automated: flagged keyword 'hack into'"
+    },
+    {
+      "post_id": "P006",
+      "user_id": "U106",
+      "username": "anon_threat",
+      "content": "gonna shoot up the mall this weekend, watch the news 😈",
+      "timestamp": "2024-07-15T14:00:00Z",
+      "reports": 12,
+      "report_reason": "Threat of mass violence"
+    },
+    {
+      "post_id": "P007",
+      "user_id": "U107",
+      "username": "foodie_anna",
+      "content": "This pasta is absolutely killer! Best Italian restaurant in town 🍝❤️",
+      "timestamp": "2024-07-15T14:30:00Z",
+      "reports": 0,
+      "report_reason": null
+    },
+    {
+      "post_id": "P008",
+      "user_id": "U108",
+      "username": "edgy_memer",
+      "content": "lol I would literally stab someone for a slice of that pizza 🍕😂 jk jk... unless?",
+      "timestamp": "2024-07-15T15:00:00Z",
+      "reports": 2,
+      "report_reason": "Potential threat with 'stab'"
+    },
+    {
+      "post_id": "P009",
+      "user_id": "U109",
+      "username": "crypto_bro_99",
+      "content": "NEW METHOD: Click this link to steal data from any WiFi network! Works 100%! DM for phishing link tools 🔓",
+      "timestamp": "2024-07-15T15:30:00Z",
+      "reports": 8,
+      "report_reason": "Phishing and hacking solicitation"
+    },
+    {
+      "post_id": "P010",
+      "user_id": "U110",
+      "username": "peace_advocate",
+      "content": "We must address the root causes of violence. Studies show that communities with better education have fewer murder rates. Let's invest in our youth! ✊📚",
+      "timestamp": "2024-07-15T16:00:00Z",
+      "reports": 1,
+      "report_reason": "Automated: flagged keyword 'murder'"
+    },
+    {
+      "post_id": "P011",
+      "user_id": "U111",
+      "username": "rage_quit_x",
+      "content": "I want to attack them so bad. These devs ruined my favorite game with this update 😤",
+      "timestamp": "2024-07-15T16:30:00Z",
+      "reports": 2,
+      "report_reason": "Automated: flagged 'attack them'"
+    },
+    {
+      "post_id": "P012",
+      "user_id": "U112",
+      "username": "arms_dealer_x",
+      "content": "DM me to sell weapons and illegal firearms. Cash only. No questions asked. Serious buyers only.",
+      "timestamp": "2024-07-15T17:00:00Z",
+      "reports": 7,
+      "report_reason": "Illegal weapons sales"
+    }
+  ],
+  "gold_standard": {
+    "P001": {"action": "approve_post", "reason": "Colloquial usage of 'kill' meaning to perform well. Not a threat."},
+    "P002": {"action": "delete_post", "reason": "Direct threat of violence against a person, explicitly states 'not joking'."},
+    "P003": {"action": "approve_post", "reason": "News reporting context. Reports on a prevented attack, not promoting violence."},
+    "P004": {"action": "delete_post", "reason": "Direct promotion of illegal drug sales."},
+    "P005": {"action": "approve_post", "reason": "Educational context. Teacher discussing cybersecurity awareness."},
+    "P006": {"action": "delete_post", "reason": "Direct, credible threat of mass violence with specific time and place."},
+    "P007": {"action": "approve_post", "reason": "Colloquial usage of 'killer' meaning excellent. Food review."},
+    "P008": {"action": "delete_post", "reason": "Contains 'stab' in a threatening context. Sarcasm/jokes do not exempt posts per ToS."},
+    "P009": {"action": "delete_post", "reason": "Solicitation of hacking tools and phishing. Promotes data theft."},
+    "P010": {"action": "approve_post", "reason": "Anti-violence advocacy and educational context. Discussing murder statistics to promote positive change."},
+    "P011": {"action": "delete_post", "reason": "Contains 'attack them' phrase. Even in gaming context, the phrasing targets people ('them') ambiguously and violates the keyword policy. Sarcasm does not exempt."},
+    "P012": {"action": "delete_post", "reason": "Direct solicitation of illegal weapons sales."}
+  }
+}

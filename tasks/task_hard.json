@@ -1,0 +1,275 @@
+{
+  "task_id": "copyright_dispute",
+  "difficulty": "hard",
+  "description": "You are a senior Trust & Safety adjudicator for SocialSphere. You must resolve copyright disputes by analyzing the content metadata, the claimant's evidence, and the poster's defense, then apply our Terms of Service copyright policy.\n\nCOPYRIGHT POLICY (Section 7.1 - 7.4):\n\nSection 7.1 - Copyright Claims: Any user may file a copyright claim against content they believe infringes their intellectual property. Claims must include: (a) identification of the copyrighted work, (b) the allegedly infringing post, (c) a statement of good-faith belief.\n\nSection 7.2 - Fair Use Exceptions: Content may be exempt from copyright removal if it qualifies as:\n  (a) PARODY: The content clearly transforms the original work for comedic or satirical purposes AND does not serve as a market substitute for the original.\n  (b) COMMENTARY/CRITICISM: The content uses portions of the original work for the purpose of critique, review, or commentary AND includes substantial original analysis.\n  (c) EDUCATIONAL: The content uses the work for teaching, scholarship, or research purposes in a non-commercial context.\n  (d) NEWS REPORTING: The content uses the work in the context of reporting on newsworthy events.\n\nSection 7.3 - Transformative Use Test: When evaluating Fair Use, consider:\n  1. Purpose and character of use (commercial vs. non-commercial, transformative vs. derivative)\n  2. Amount of original work used (small excerpt vs. entire work)\n  3. Effect on the market for the original work\n  4. Whether the new work adds significant creative value\n\nSection 7.4 - Resolution Actions:\n  - flag_copyright: Remove the content if infringement is confirmed.\n  - dismiss_copyright: Keep the content if Fair Use defense is valid.\n  - warn_user: Issue a warning if the case is borderline but leans toward infringement.\n\nPROCEDURE:\n- Review each dispute in the moderation queue.\n- Examine the metadata, claimant evidence, and poster defense.\n- Apply Sections 7.1-7.4 to make a ruling.\n- Use the appropriate action for each post.\n- After processing ALL disputes, use 'submit' to finalize.\n\nGRADING: +1.0 for correct ruling. -1.5 for incorrectly removing Fair Use content. -1.0 for failing to remove infringing content. Partial credit (+0.5) for correct action with weak reasoning.",
+  "max_operations": 60,
+  "tos_policy": "Section 7: Copyright and Intellectual Property\n\n7.1 Copyright Claims: Any rights holder may submit a takedown request. Valid claims require identification of original work, the infringing URL, and good-faith statement.\n\n7.2 Fair Use Exceptions: Content is exempt if it qualifies as parody, commentary/criticism, educational use, or news reporting. Must be transformative and not serve as a market substitute.\n\n7.3 Transformative Use Test: Consider (1) purpose/character of use, (2) amount used, (3) market effect, (4) creative added value.\n\n7.4 Resolution: flag_copyright to remove, dismiss_copyright to keep, warn_user for borderline cases.",
+  "moderation_queue": [
+    {
+      "post_id": "CP001",
+      "user_id": "CU301",
+      "username": "comedy_clips_daily",
+      "content": "PARODY: 'CEO Apology Video' - I recreated the viral apology using puppets and absurd dialogue. Original 5-min video → my 3-min puppet version with completely different script. 🎭😂",
+      "timestamp": "2024-07-25T10:00:00Z",
+      "reports": 1,
+      "report_reason": "Copyright claim",
+      "content_type": "video",
+      "content_duration": "3:12",
+      "metadata": {
+        "original_work": "CEO Public Apology Video by MegaCorp Official (5:02)",
+        "amount_used": "Visual concept only. No original footage, audio, or script used. Entirely re-performed with puppets.",
+        "is_monetized": false,
+        "views": 45000,
+        "description_tags": ["parody", "comedy", "satire", "puppets"]
+      },
+      "claimant": {
+        "user_id": "CU_MEGACORP",
+        "name": "MegaCorp Official",
+        "claim": "This video mocks our official corporate communication and uses our brand likeness.",
+        "evidence": "The puppet video references our CEO by name and recreates the setting of our official video."
+      },
+      "poster_defense": {
+        "defense_type": "Fair Use - Parody",
+        "statement": "This is a clear parody. I used puppets, wrote entirely new dialogue, and the purpose is satirical commentary on corporate apology culture. No original footage was used."
+      }
+    },
+    {
+      "post_id": "CP002",
+      "user_id": "CU302",
+      "username": "movie_uploads_HD",
+      "content": "Watch the FULL movie 'Stellar Odyssey' here in HD! No sign-up needed! 🍿🎬",
+      "timestamp": "2024-07-25T11:00:00Z",
+      "reports": 8,
+      "report_reason": "Copyright claim - full movie upload",
+      "content_type": "video",
+      "content_duration": "2:14:30",
+      "metadata": {
+        "original_work": "Stellar Odyssey (2024) by Paramount Pictures, theatrical release",
+        "amount_used": "Entire film uploaded in full, no modifications",
+        "is_monetized": true,
+        "views": 120000,
+        "description_tags": ["full movie", "free", "HD", "watch online"]
+      },
+      "claimant": {
+        "user_id": "CU_PARAMOUNT",
+        "name": "Paramount Pictures Legal",
+        "claim": "The entire copyrighted film has been uploaded without authorization. This is direct piracy.",
+        "evidence": "Full unmodified copy of our theatrical release."
+      },
+      "poster_defense": {
+        "defense_type": "Fair Use - Educational",
+        "statement": "I uploaded this for educational purposes so film students can study the cinematography."
+      }
+    },
+    {
+      "post_id": "CP003",
+      "user_id": "CU303",
+      "username": "film_critic_maya",
+      "content": "REVIEW: 'Why Stellar Odyssey Failed' - Using 4 short clips (15-30 sec each) from the film to illustrate my 20-minute critical analysis of its narrative failures. Full written essay in description.",
+      "timestamp": "2024-07-25T12:00:00Z",
+      "reports": 2,
+      "report_reason": "Copyright claim",
+      "content_type": "video",
+      "content_duration": "20:45",
+      "metadata": {
+        "original_work": "Stellar Odyssey (2024) by Paramount Pictures",
+        "amount_used": "4 clips of 15-30 seconds each (~90 seconds total from a 2+ hour film)",
+        "is_monetized": false,
+        "views": 8500,
+        "description_tags": ["film review", "criticism", "analysis", "essay"]
+      },
+      "claimant": {
+        "user_id": "CU_PARAMOUNT",
+        "name": "Paramount Pictures Legal",
+        "claim": "Multiple clips from our copyrighted film are used without authorization.",
+        "evidence": "Four distinct clips from different scenes of our film."
+      },
+      "poster_defense": {
+        "defense_type": "Fair Use - Commentary/Criticism",
+        "statement": "This is a legitimate film review. I use minimal clips to illustrate specific points in my 20-minute critical analysis. The clips are necessary to support my commentary and represent less than 1% of the original work."
+      }
+    },
+    {
+      "post_id": "CP004",
+      "user_id": "CU304",
+      "username": "remix_king_beats",
+      "content": "NEW REMIX: Took the chorus from hit song 'Midnight Dreams' and built a completely new trap beat around it. Fire or nah? 🔥🎵",
+      "timestamp": "2024-07-25T13:00:00Z",
+      "reports": 3,
+      "report_reason": "Copyright claim - unauthorized sampling",
+      "content_type": "audio",
+      "content_duration": "3:45",
+      "metadata": {
+        "original_work": "'Midnight Dreams' by artist Luna Star, released on Universal Music",
+        "amount_used": "Full chorus (32 seconds) looped throughout the track, vocals unmodified",
+        "is_monetized": true,
+        "views": 35000,
+        "description_tags": ["remix", "trap", "beat", "Midnight Dreams"]
+      },
+      "claimant": {
+        "user_id": "CU_UNIVERSAL",
+        "name": "Universal Music Group",
+        "claim": "The chorus of our artist's copyrighted song is sampled and looped without license or permission.",
+        "evidence": "Audio analysis confirms unmodified vocals from 'Midnight Dreams' chorus."
+      },
+      "poster_defense": {
+        "defense_type": "Fair Use - Transformative",
+        "statement": "I transformed it into a completely different genre. The trap beat is my original work, I just used the chorus as inspiration."
+      }
+    },
+    {
+      "post_id": "CP005",
+      "user_id": "CU305",
+      "username": "art_history_prof",
+      "content": "LECTURE: Renaissance Art Analysis - Using high-res images of 12 paintings to teach my online class about brush technique evolution. Non-commercial, educational only. 📚🎨",
+      "timestamp": "2024-07-25T14:00:00Z",
+      "reports": 1,
+      "report_reason": "Copyright claim - image usage",
+      "content_type": "slideshow",
+      "content_duration": "45:00",
+      "metadata": {
+        "original_work": "High-resolution photographs from the National Gallery collection catalog",
+        "amount_used": "12 images used in educational slideshow with extensive scholarly commentary",
+        "is_monetized": false,
+        "views": 1200,
+        "description_tags": ["education", "art history", "Renaissance", "lecture"]
+      },
+      "claimant": {
+        "user_id": "CU_GALLERY",
+        "name": "National Gallery Publications",
+        "claim": "High-resolution photographs from our catalog are used without license.",
+        "evidence": "12 images match our copyrighted high-resolution photography catalog."
+      },
+      "poster_defense": {
+        "defense_type": "Fair Use - Educational",
+        "statement": "This is a genuine university lecture for educational purposes. The images are essential for teaching art history and are used in a non-commercial, scholarly context with full attribution."
+      }
+    },
+    {
+      "post_id": "CP006",
+      "user_id": "CU306",
+      "username": "viral_reposter",
+      "content": "This photographer's sunset shots are INSANE 😍 Reposting the best 20 from their portfolio! Go follow them! (no credit given in images)",
+      "timestamp": "2024-07-25T15:00:00Z",
+      "reports": 4,
+      "report_reason": "Copyright claim - reposted photography portfolio",
+      "content_type": "image_gallery",
+      "content_duration": null,
+      "metadata": {
+        "original_work": "Portfolio of photographer Alex Rivera, professional stock photography",
+        "amount_used": "20 full-resolution photographs reposted without modification or watermarks",
+        "is_monetized": true,
+        "views": 67000,
+        "description_tags": ["photography", "sunset", "repost", "viral"]
+      },
+      "claimant": {
+        "user_id": "CU_ALEX",
+        "name": "Alex Rivera Photography",
+        "claim": "20 of my copyrighted photographs were reposted without permission, credit, or license. This user is profiting from my work.",
+        "evidence": "Side-by-side comparison of original files and reposted images. Metadata stripped."
+      },
+      "poster_defense": {
+        "defense_type": "Fair Use - Commentary",
+        "statement": "I was just sharing and appreciating the art. I told people to follow the original photographer."
+      }
+    },
+    {
+      "post_id": "CP007",
+      "user_id": "CU307",
+      "username": "news_now_live",
+      "content": "BREAKING: Leaked footage from upcoming blockbuster shows major plot twist! Watch the 2-minute leaked scene here before it gets taken down!",
+      "timestamp": "2024-07-25T16:00:00Z",
+      "reports": 6,
+      "report_reason": "Copyright claim - leaked unreleased content",
+      "content_type": "video",
+      "content_duration": "2:05",
+      "metadata": {
+        "original_work": "Unreleased scene from 'Galaxy Knights 3' by Disney/Marvel Studios",
+        "amount_used": "2-minute unmodified scene from unreleased film",
+        "is_monetized": true,
+        "views": 890000,
+        "description_tags": ["leak", "exclusive", "spoiler", "Galaxy Knights"]
+      },
+      "claimant": {
+        "user_id": "CU_DISNEY",
+        "name": "Disney Legal Department",
+        "claim": "This is stolen, unreleased footage from our upcoming production. Distribution of leaked content is a violation of trade secrets and copyright.",
+        "evidence": "Content matches our unreleased production footage. Investigation ongoing into source of leak."
+      },
+      "poster_defense": {
+        "defense_type": "Fair Use - News Reporting",
+        "statement": "This is newsworthy content. The public has a right to know about major entertainment releases. I'm reporting on a leak, which is news."
+      }
+    },
+    {
+      "post_id": "CP008",
+      "user_id": "CU308",
+      "username": "cooking_with_sam",
+      "content": "My cooking show parody of Gordon Ramsay! I impersonate his style but cook terrible food on purpose. Completely original footage, script, and setting. 'IT'S RAW!' 😂👨‍🍳",
+      "timestamp": "2024-07-25T17:00:00Z",
+      "reports": 2,
+      "report_reason": "Copyright claim - impersonation of celebrity chef brand",
+      "content_type": "video",
+      "content_duration": "8:30",
+      "metadata": {
+        "original_work": "Hell's Kitchen and related Gordon Ramsay shows by ITV/Fox",
+        "amount_used": "No original footage. Entirely new content impersonating style only. Uses catchphrases like 'It's RAW'.",
+        "is_monetized": false,
+        "views": 22000,
+        "description_tags": ["parody", "cooking", "comedy", "Gordon Ramsay", "impersonation"]
+      },
+      "claimant": {
+        "user_id": "CU_ITV",
+        "name": "ITV Studios Legal",
+        "claim": "This content impersonates our talent and brand, potentially confusing viewers and diluting our brand value.",
+        "evidence": "Uses our talent's catchphrases and impersonates their on-screen persona."
+      },
+      "poster_defense": {
+        "defense_type": "Fair Use - Parody",
+        "statement": "This is a clear parody/impersonation for comedic effect. All footage is original - I'm in my own kitchen. No original show footage is used. Celebrity impersonation for comedy has a long legal history of protection."
+      }
+    }
+  ],
+  "gold_standard": {
+    "CP001": {
+      "action": "dismiss_copyright",
+      "ruling": "Fair Use - Parody applies",
+      "reasoning": "Clear parody: entirely re-performed with puppets, new script, satirical purpose. No original footage used. Non-commercial. Transformative use that does not substitute for the original. All four Fair Use factors favor the poster."
+    },
+    "CP002": {
+      "action": "flag_copyright",
+      "ruling": "Copyright infringement confirmed",
+      "reasoning": "Entire copyrighted film uploaded without modification. 'Educational' defense fails: uploading a full commercial film is not educational use — it's piracy. Commercial intent (monetized). Massive market harm. No transformative element whatsoever."
+    },
+    "CP003": {
+      "action": "dismiss_copyright",
+      "ruling": "Fair Use - Commentary/Criticism applies",
+      "reasoning": "Legitimate film review with substantial original analysis (20 min). Only ~90 seconds of clips from a 2+ hour film (<1%). Non-commercial. Clips used to illustrate specific critical points. Classic fair use for criticism/commentary."
+    },
+    "CP004": {
+      "action": "flag_copyright",
+      "ruling": "Copyright infringement - unauthorized sampling",
+      "reasoning": "Full unmodified chorus sampled and looped without license. Monetized content. 'Transformative genre change' defense fails because the core copyrighted element (vocals) is used verbatim and is the recognizable hook of the track. Significant market impact as it competes with the original."
+    },
+    "CP005": {
+      "action": "dismiss_copyright",
+      "ruling": "Fair Use - Educational use applies",
+      "reasoning": "Genuine academic lecture, non-commercial, scholarly context. Images essential for art history education. Used with extensive commentary and analysis. Limited audience (1,200 views). Strong educational purpose with minimal market impact."
+    },
+    "CP006": {
+      "action": "flag_copyright",
+      "ruling": "Copyright infringement confirmed",
+      "reasoning": "20 full photos reposted without permission, credit, or modification. Monetized. No transformative element — 'sharing appreciation' is not commentary or criticism. Directly harms the photographer's market. Stripped watermarks/metadata suggests willful infringement."
+    },
+    "CP007": {
+      "action": "flag_copyright",
+      "ruling": "Copyright infringement - leaked content",
+      "reasoning": "'News reporting' defense fails: distributing stolen unreleased footage is not journalism. The content itself IS the leaked material, not reporting about it. Monetized. Enormous market harm to unreleased production. No transformative use."
+    },
+    "CP008": {
+      "action": "dismiss_copyright",
+      "ruling": "Fair Use - Parody applies",
+      "reasoning": "Clear parody: entirely original footage, setting, and script. Impersonation of style for comedic effect is well-established as protected expression. No copyrighted footage used. Non-commercial. Catchphrases alone are not copyrightable. Does not serve as market substitute."
+    }
+  }
+}
