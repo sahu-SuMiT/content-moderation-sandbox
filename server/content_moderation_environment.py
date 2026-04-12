@@ -282,8 +282,15 @@ class ContentModerationEnvironment(Environment):
         )
 
     def _handle_post_decision(self, action: ModerationAction) -> ModerationObservation:
-        """Approve or delete a post (keyword moderation task)."""
+        """Approve or delete a post (keyword moderation task).
+        
+        For ban_evasion_detection, approve_post can also accept a user_id
+        to "clear" an innocent user of ban evasion suspicion.
+        """
         post_id = action.post_id
+        if not post_id:
+            # Fallback: use user_id if provided (for ban evasion approve)
+            post_id = action.user_id
         if not post_id:
             return self._make_obs(
                 result=None, error="post_id required.", reward=0.01
@@ -291,6 +298,16 @@ class ContentModerationEnvironment(Environment):
 
         post = self._find_post(post_id)
         if not post:
+            # For ban evasion: user_id-based approve means "clear this user"
+            if self._task_id == "ban_evasion_detection" and action.operation == "approve_post":
+                self._decisions[post_id] = action.operation
+                self._decision_reasons[post_id] = action.reason or ""
+                reward = self._calc_step_reward(post_id, action.operation)
+                return self._make_obs(
+                    result=f"Cleared user {post_id} (no ban evasion). Reason: {action.reason or 'N/A'}",
+                    error=None,
+                    reward=reward,
+                )
             return self._make_obs(
                 result=None,
                 error=f"Post '{post_id}' not found.",
