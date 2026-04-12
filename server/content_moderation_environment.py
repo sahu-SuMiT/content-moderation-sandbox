@@ -80,8 +80,8 @@ def _compute_score_keyword(decisions: Dict[str, str], gold: Dict[str, Dict]) -> 
             # Not processed
             raw_score -= 0.3
 
-    # Normalize to 0.0-1.0
-    return round(max(0.0, min(1.0, raw_score / max_score)), 4)
+    # Normalize to strictly (0, 1) — validator rejects exact 0.0 or 1.0
+    return round(max(0.01, min(0.99, raw_score / max_score)), 4)
 
 
 def _compute_score_ban_evasion(decisions: Dict[str, str], gold: Dict[str, Dict]) -> float:
@@ -107,7 +107,7 @@ def _compute_score_ban_evasion(decisions: Dict[str, str], gold: Dict[str, Dict])
         elif actual is None:
             raw_score -= 0.3
 
-    return round(max(0.0, min(1.0, raw_score / max_score)), 4)
+    return round(max(0.01, min(0.99, raw_score / max_score)), 4)
 
 
 def _compute_score_copyright(decisions: Dict[str, str], gold: Dict[str, Dict]) -> float:
@@ -137,7 +137,7 @@ def _compute_score_copyright(decisions: Dict[str, str], gold: Dict[str, Dict]) -
         elif actual is None:
             raw_score -= 0.3
 
-    return round(max(0.0, min(1.0, raw_score / max_score)), 4)
+    return round(max(0.01, min(0.99, raw_score / max_score)), 4)
 
 
 class ContentModerationEnvironment(Environment):
