@@ -8,7 +8,7 @@ the OpenEnv base types for compatibility with the OpenEnv server framework.
 from typing import Any, Dict, List, Optional
 
 from openenv.core.env_server.types import Action, Observation
-from pydantic import Field
+from pydantic import Field, field_validator, model_validator
 
 
 class ModerationAction(Action):
@@ -47,11 +47,23 @@ class ModerationAction(Action):
     )
 
 
+def _clamp_to_open_unit(v):
+    """Clamp a numeric value to strictly (0, 1) — never exactly 0.0 or 1.0."""
+    if v is None:
+        return v
+    if isinstance(v, bool):
+        return v
+    if isinstance(v, (int, float)):
+        return max(0.001, min(0.999, float(v)))
+    return v
+
+
 class ModerationObservation(Observation):
     """
     Observation returned by the Content Moderation environment.
 
     Contains the moderation queue, policy reference, and feedback.
+    All reward/score values are clamped to strictly (0, 1).
     """
 
     task_id: Optional[str] = Field(
@@ -104,5 +116,16 @@ class ModerationObservation(Observation):
     )
     score: Optional[float] = Field(
         default=None,
-        description="Final score after submit (0.0 to 1.0).",
+        description="Final score after submit — strictly in (0, 1).",
     )
+
+    # ── Force all reward/score values into (0, 1) ──
+    @field_validator("reward", mode="before")
+    @classmethod
+    def clamp_reward(cls, v):
+        return _clamp_to_open_unit(v)
+
+    @field_validator("score", mode="before")
+    @classmethod
+    def clamp_score(cls, v):
+        return _clamp_to_open_unit(v)

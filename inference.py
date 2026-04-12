@@ -47,18 +47,37 @@ MAX_STEPS_PER_TASK = 40
 
 
 def call_env_reset(task_id: str) -> dict:
-    """Call POST /reset on the environment server."""
+    """Call POST /reset on the environment server.
+    
+    Returns a normalized dict with observation fields at top level,
+    plus 'reward' and 'done' keys.
+    """
     resp = requests.post(
         f"{ENV_BASE_URL}/reset",
         json={"task_id": task_id},
         timeout=30,
     )
     resp.raise_for_status()
-    return resp.json()
+    data = resp.json()
+
+    # Handle both OpenEnv wrapped format and flat format
+    if "observation" in data and isinstance(data["observation"], dict):
+        # Wrapped: {"observation": {...}, "reward": ..., "done": ...}
+        result = dict(data["observation"])
+        result["reward"] = data.get("reward", 0.01)
+        result["done"] = data.get("done", False)
+        return result
+    else:
+        # Flat format
+        return data
 
 
 def call_env_step(action: dict) -> dict:
-    """Call POST /step on the environment server."""
+    """Call POST /step on the environment server.
+    
+    Returns a normalized dict with observation fields at top level,
+    plus 'reward' and 'done' keys.
+    """
     payload = {"action": action}
     resp = requests.post(
         f"{ENV_BASE_URL}/step",
@@ -66,7 +85,18 @@ def call_env_step(action: dict) -> dict:
         timeout=30,
     )
     resp.raise_for_status()
-    return resp.json()
+    data = resp.json()
+
+    # Handle both OpenEnv wrapped format and flat format
+    if "observation" in data and isinstance(data["observation"], dict):
+        # Wrapped: {"observation": {...}, "reward": ..., "done": ...}
+        result = dict(data["observation"])
+        result["reward"] = data.get("reward", 0.01)
+        result["done"] = data.get("done", False)
+        return result
+    else:
+        # Flat format
+        return data
 
 
 def build_system_prompt(task_id: str, observation: dict) -> str:
@@ -208,7 +238,7 @@ def run_task(task_id: str):
             # Step environment
             obs = call_env_step(action)
 
-            reward = obs.get("reward", 0.0)
+            reward = obs.get("reward", 0.01)
             done = obs.get("done", False)
             error = obs.get("last_action_error")
 
@@ -224,7 +254,7 @@ def run_task(task_id: str):
             )
 
             if done:
-                success = obs.get("score", 0.0) > 0.5
+                success = obs.get("score", 0.01) > 0.5
                 break
 
             # Keep conversation concise — only last few messages
@@ -235,10 +265,10 @@ def run_task(task_id: str):
             # Reached max steps without submit — force submit
             submit_obs = call_env_step({"operation": "submit"})
             step_num += 1
-            reward = submit_obs.get("reward", 0.0)
+            reward = submit_obs.get("reward", 0.01)
             rewards.append(reward)
             done = True
-            success = submit_obs.get("score", 0.0) > 0.5
+            success = submit_obs.get("score", 0.01) > 0.5
             print(
                 f"[STEP] step={step_num} action=submit() "
                 f"reward={reward:.2f} done=true error=null"
@@ -246,10 +276,10 @@ def run_task(task_id: str):
 
     except Exception as e:
         error_msg = str(e).replace("\n", " ")
-        rewards.append(0.0)
+        rewards.append(0.01)
         print(
             f"[STEP] step={step_num} action=error() "
-            f"reward=0.00 done=true error={error_msg}"
+            f"reward=0.01 done=true error={error_msg}"
         )
         success = False
 
